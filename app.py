@@ -4,7 +4,7 @@ import json,calendar,datetime,inspect
 from zoneinfo import available_timezones
 import altair as alt
 from analysis import ROOT,DEFAULT,SITES,OBSERVATORIES,run,save,scenarios,imaging_comparison,years_available
-st.set_page_config(page_title='Observatory Analysis V1.9 — Community Beta',layout='wide')
+st.set_page_config(page_title='Observatory Analysis V1.9.1 — Community Beta',layout='wide')
 st.markdown('''<style>html {font-size:17px} [data-testid="stSidebar"] {min-width:300px} [data-testid="stSidebar"] label p {font-size:1rem} [data-baseweb="tab"] p {font-size:1rem} [data-testid="stCaptionContainer"] {color:inherit} .block-container {padding-top:2rem} h1 {font-size:2rem !important}
 [data-testid="stTabs"] [role="tablist"] {background:#182b41; border-radius:8px; padding:6px; gap:5px; border-bottom:0;}
 [data-testid="stTabs"] [role="tab"] {color:#fff !important; border-radius:5px; padding:9px 12px; font-weight:600;}
@@ -16,7 +16,7 @@ st.markdown('''<style>html {font-size:17px} [data-testid="stSidebar"] {min-width
 [data-testid="stTabs"] [data-baseweb="tab-border"] {display:none;}
 </style>''',unsafe_allow_html=True)
 st.title('Remote Observatory Suitability Analysis')
-st.caption('Meridian Astro Systems · V1.9 Community Beta')
+st.caption('Meridian Astro Systems · V1.9.1 Community Beta')
 def reset_preferences():
  for key in list(st.session_state):
   del st.session_state[key]
@@ -146,8 +146,97 @@ def chart(df,metric,title,monthly=True):
  else:axis=alt.X('year:O',title='Year',axis=alt.Axis(labelAngle=0))
  line_chart(data,axis,metric,title,[alt.Tooltip('site:N',title='Observatory'),x,alt.Tooltip(metric+':Q',format=',.0f',title=LABELS.get(metric,metric))],tick_step=(5 if monthly and (metric.endswith('nights') or metric=='eaa_days' or metric.startswith('nights_')) else None))
 a=r['annual'].groupby('site').mean(numeric_only=True).drop(columns='year').reindex(order); m=r['monthly']; im=more['imaging_annual'].groupby('site').mean(numeric_only=True).drop(columns='year').reindex(order)
-all_tabs=st.tabs(['Quick Start','Summary','Weather','EAA','Imaging','Sensitivity','Annual reliability','Site combinations','Economics','EAA Time Comparison','Observatory Directory']+(['Validation & exports'] if advanced else []))
-tabs=all_tabs[1:]
+all_tabs=st.tabs(['Quick Start','Summary','Weather','EAA','Imaging','Sensitivity','Annual reliability','Site combinations','Economics','EAA Time Comparison','Observatory Directory']+(['Validation & exports'] if advanced else [])+['Definitions'])
+tabs=all_tabs[1:-1]
+with all_tabs[-1]:
+ st.header('Definitions & methodology')
+ st.caption('A reference guide to the settings, metrics and interpretation of the historical comparisons.')
+ st.info('These estimates describe potential observing opportunities from historical modeled weather, not measured roof uptime, actual imaging productivity or a rating of any hosting provider.')
+ st.subheader('1. Weather and darkness settings')
+ st.markdown("""
+| Setting | Definition |
+|---|---|
+| Maximum cloud cover | Maximum modeled total cloud cover percentage allowed for an eligible hourly sample. A lower limit is stricter. |
+| Common maximum gust | Maximum modeled wind gust at 10 m above ground, in mph. The source values in km/h are converted to mph. This is not an observatory roof policy. |
+| Individual observatory gust limits | Optional user-entered gust limits that replace the common limit for the selected sites. |
+| Maximum relative humidity | Maximum modeled relative humidity at 2 m above ground. A setting of 100% disables this filter. Humidity is not a direct measurement or prediction of condensation or dew on equipment. |
+| Sun below horizon | Solar altitude at or below the negative of the chosen angle: 0° horizon, 6° civil, 12° nautical, 18° astronomical darkness. |
+| Moon ignored | No lunar-position restriction. This is an upper bound on weather-based opportunities, not a guarantee of useful narrowband imaging. |
+| Moon below horizon | Calculated topocentric geometric lunar altitude must be strictly below 0°. No partial illumination, angular separation or terrain-horizon correction is applied. |
+""")
+ st.subheader('2. Cloud-only weather metrics')
+ st.markdown("""
+A site night is grouped from local noon to the following local noon and labeled by the date of its starting noon. The clear fraction uses the weather dataset's nighttime flag, rather than the user-selected solar darkness threshold.
+
+| Metric | Definition |
+|---|---|
+| Clear nights | At least 80% of nighttime samples satisfy the selected cloud limit. |
+| Mostly clear nights | At least 30% but less than 80% of nighttime samples satisfy the cloud limit. |
+| Qualifying nights | At least 30% of nighttime samples satisfy the cloud limit; includes clear and mostly clear nights. |
+| Clear dark hours | Count of hourly samples meeting the selected solar darkness and cloud limits. Wind, humidity and Moon restrictions are not applied. |
+
+**Why can 2+ hour nights exceed qualifying nights?** The definitions are independent. A ten-hour night with just two consecutive eligible imaging samples can qualify for a two-hour imaging window but have only 20% clear nighttime samples, below the 30% qualifying-night threshold.
+""")
+ st.subheader('3. Imaging suitability')
+ st.markdown("""
+Imaging uses site-local nights without restrictions from the observer's home time zone or home observing hours. Eligible samples meet all selected cloud, gust, humidity, solar darkness and imaging Moon criteria.
+
+| Metric | Definition |
+|---|---|
+| Usable dark hours / Imaging hours | Total count of eligible imaging samples, including isolated samples. |
+| 2+, 4+, 6+ and 8+ hour nights | Number of site nights containing at least the indicated number of consecutive eligible hourly samples. Each night is counted at most once per threshold. The categories overlap; an eight-hour night also counts in the shorter categories. |
+""")
+ st.subheader('4. EAA suitability')
+ st.markdown("""
+EAA uses the observer's home time zone (including daylight-saving transitions) and the selected home-time interval, while evaluating weather and darkness at the remote observatory. The start is inclusive and the finish exclusive. 24:00 means midnight; a single interval cannot wrap across midnight.
+
+| Metric | Definition |
+|---|---|
+| Minimum continuous EAA window | Minimum number of consecutive eligible hourly samples within one home calendar day. |
+| Potential EAA days | Number of home calendar days with at least one window meeting the selected minimum duration. Multiple windows on one day count as one day. |
+| Eligible EAA hours | All hourly samples meeting EAA weather, darkness, Moon and home-time criteria, even on days without a sufficiently long continuous window. |
+| 1+ / 2+ hour EAA days | Summary and duration-sensitivity comparisons explicitly evaluate one- and two-sample minimum windows, independent of the sidebar minimum duration. |
+
+Imaging and EAA have separate Moon policies. EAA duration changes the day count, not the eligible-hour count.
+""")
+ st.subheader('5. Periods, averages and comparisons')
+ st.markdown("""
+| Term | Definition |
+|---|---|
+| Complete years | Selectable complete calendar years within the common downloaded data coverage. |
+| Matched year-to-date | Compares January 1 through the same selected month/day in each year, subject to common coverage and an end-of-data safety margin for partial years. The year 2000 is only a date-selection template. |
+| Annual average | Mean of yearly results for the selected years or matched partial-year periods; not an extrapolation to a complete year. |
+| Monthly average | Monthly opportunity counts divided by the number of selected years. A cutoff month can be partial. |
+| Annual reliability | Historical year-by-year counts using the selected criteria; not a probability or forecast. |
+| Relative to reference | Site metric divided by the reference site's corresponding metric, multiplied by 100. Undefined when the reference value is zero. |
+| Days with either site | Home calendar days on which at least one site in the pair has a qualifying EAA window, averaged across selected years. |
+| Days with both sites | Home calendar days on which each site has a qualifying EAA window. The windows need not overlap in clock time. |
+| Sensitivity | Recalculates imaging metrics across cloud and common gust thresholds, or humidity thresholds. Cloud/gust sweeps use common gust limits instead of site overrides; humidity sweeps retain the selected site gust limits. EAA duration comparisons retain other selected EAA criteria. |
+| EAA Time Comparison | Compares selected home finish times under both Moon policies, holding other EAA criteria fixed. |
+
+Site-night statistics and home-calendar EAA statistics use their respective date groupings. Incomplete edge groups are excluded; hourly counts and averages may be rounded for display.
+""")
+ st.subheader('6. Hosting economics')
+ st.markdown("""
+| Metric | Definition |
+|---|---|
+| Annual hosting | User-entered monthly hosting estimate in USD multiplied by 12. Zero means no estimate supplied. |
+| Period hosting | Annual estimate for complete years; prorated using the average fraction of calendar days included for matched year-to-date comparisons. |
+| Cost / imaging hour | Period hosting divided by average usable imaging hours. |
+| Cost / EAA day | Period hosting divided by average potential EAA days using the selected minimum duration. |
+| Cost / EAA hour | Period hosting divided by average eligible EAA hours. |
+
+Costs are user estimates, not published provider pricing. Ratios are undefined when costs are not supplied or the corresponding opportunity count is zero.
+""")
+ st.subheader('7. Data sources and limitations')
+ st.markdown("""
+- Historical hourly modeled weather is supplied by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model grid coordinates and elevation can differ from the requested observatory coordinates and actual pier location.
+- Solar altitude is estimated using a NOAA fractional-year approximation. Lunar altitude uses Swiss Ephemeris with the Moshier calculation mode and topocentric coordinates. Both are evaluated at the midpoint of each hourly interval.
+- Consecutive eligible hourly samples approximate an observing window; conditions between samples are not resolved. These counts do not guarantee uninterrupted clear skies or usable exposures.
+- The model does not evaluate target altitude, light pollution, seeing, transparency, smoke, equipment downtime, roof-opening decisions or actual observing productivity. Modeled humidity is not a direct dew prediction.
+- Historical variability does not establish the cause of weather changes or predict future observing conditions.
+- The source and issue tracker are available on [GitHub](https://github.com/sanjeevajoshi-del/observatory-analysis).
+""")
 with all_tabs[0]:
  st.header('Quick Start')
  st.markdown("Compare remote observatories worldwide using historical weather and your own observing preferences.")
@@ -180,6 +269,7 @@ Start with the defaults, then adjust one setting at a time. Settings and cost es
 | Economics | Compare costs using your own USD hosting estimates |
 | EAA Time Comparison | Compare evening finish times and Moon policies |
 | Observatory Directory | Maps, coordinates and official websites |
+| Definitions | Metric definitions, methodology and limitations |
 """)
  st.info('Historical modeled weather is not actual roof uptime or measured observing productivity. Hourly samples approximate continuous windows. Humidity does not directly predict dew. Moon ignored is a weather-only upper bound, not guaranteed narrowband suitability. Coordinates are approximate.')
  st.caption('Weather data: Open-Meteo (CC BY 4.0). Meridian Astro Systems — Community Beta.')
