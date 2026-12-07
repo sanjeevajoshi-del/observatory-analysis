@@ -1,147 +1,156 @@
 {
-  "Starfront": {
-    "name": "Starfront – Texas",
-    "timezone": "America/Chicago",
-    "latitude": 31.5475,
-    "longitude": -99.3817,
-    "website": "https://starfront.space/pages/the-site",
-    "color": "#168675",
-    "continent": "North America"
-  },
-  "AstroARO": {
-    "name": "Astro ARO – Portugal",
-    "timezone": "Europe/Lisbon",
-    "latitude": 38.48,
-    "longitude": -7.91,
-    "website": "https://astroaro.fr/",
-    "color": "#7656bc",
-    "continent": "Europe"
-  },
-  "Roboscopes": {
-    "name": "Roboscopes – Spain",
-    "timezone": "Europe/Madrid",
-    "latitude": 38.2197,
-    "longitude": -6.6318,
-    "website": "https://www.roboscopes.com/",
-    "color": "#d87937",
-    "continent": "Europe"
-  },
-  "PixelSkies": {
-    "name": "PixelSkies – Spain",
-    "timezone": "Europe/Madrid",
-    "latitude": 37.72,
-    "longitude": -2.64,
-    "website": "https://www.pixelskiesastro.com/",
-    "color": "#b74165",
-    "continent": "Europe"
-  },
-  "KKRO": {
-    "name": "KKRO – South Africa",
-    "timezone": "Africa/Johannesburg",
-    "latitude": -32.74,
-    "longitude": 19.56,
-    "website": "https://kaggakamma.co.za/astropark/",
-    "color": "#397bbd",
-    "continent": "Africa"
-  },
-  "DarkSkyNM": {
-    "name": "Dark Sky New Mexico – USA",
-    "continent": "North America",
-    "timezone": "America/Denver",
-    "latitude": 31.95,
-    "longitude": -108.81,
-    "website": "https://darkskynewmexico.com/",
-    "color": "#a05a2c",
-    "coordinate_source": "https://owlastro.com/remote/dark-sky-new-mexico"
-  },
-  "SierraRemote": {
-    "name": "Sierra Remote – California",
-    "continent": "North America",
-    "timezone": "America/Los_Angeles",
-    "latitude": 37.07,
-    "longitude": -119.41,
-    "website": "https://www.sierra-remote.com/",
-    "color": "#665a44",
-    "coordinate_source": "https://owlastro.com/remote/sierra-remote-observatories"
-  },
-  "UtahDesert": {
-    "name": "Utah Desert Remote – USA",
-    "continent": "North America",
-    "timezone": "America/Denver",
-    "latitude": 37.76,
-    "longitude": -113.68,
-    "website": "https://utahdesertremote.com/",
-    "color": "#c49438",
-    "coordinate_source": "https://owlastro.com/remote/utah-desert-remote-observatories"
-  },
-  "SidingSpring": {
-    "name": "iTelescope – Siding Spring",
-    "continent": "Oceania",
-    "timezone": "Australia/Sydney",
-    "latitude": -31.27,
-    "longitude": 149.07,
-    "website": "https://www.hosting.itelescope.net/",
-    "color": "#388fba",
-    "coordinate_source": "https://owlastro.com/remote/itelescope"
-  },
-  "HeavensMirror": {
-    "name": "Heaven’s Mirror – Australia",
-    "continent": "Oceania",
-    "timezone": "Australia/Sydney",
-    "latitude": -34.864167,
-    "longitude": 148.976389,
-    "website": "https://www.martinpughastrophotography.space/",
-    "color": "#4657a4",
-    "coordinate_source": "https://help.telescope.live/hc/en-us/articles/360002914138-Heaven-s-Mirror-Observatory-Australia-AUS"
-  },
-  "NebulaNest": {
-    "name": "Nebula Nest – Australia",
-    "continent": "Oceania",
-    "timezone": "Australia/Melbourne",
-    "latitude": -36.3,
-    "longitude": 142.05,
-    "website": "https://nebulanest.com.au/",
-    "color": "#297a9f",
-    "coordinate_source": "https://owlastro.com/remote/nebula-nest"
-  },
-  "DeepSkyChile": {
-    "name": "Deep Sky Chile – Chile",
-    "continent": "South America",
-    "timezone": "America/Santiago",
-    "latitude": -30.53,
-    "longitude": -70.85,
-    "website": "https://www.deepskychile.com/",
-    "color": "#a34f91",
-    "coordinate_source": "https://owlastro.com/remote/deep-sky-chile"
-  },
-  "ElSauce": {
-    "name": "Obstech – El Sauce, Chile",
-    "continent": "South America",
-    "timezone": "America/Santiago",
-    "latitude": -30.470556,
-    "longitude": -70.765278,
-    "website": "https://obstech.cl/",
-    "color": "#a84849",
-    "coordinate_source": "https://obstech.cl/"
-  },
-  "Kiripotib": {
-    "name": "Kiripotib – Namibia",
-    "continent": "Africa",
-    "timezone": "Africa/Windhoek",
-    "latitude": -23.328611,
-    "longitude": 17.953611,
-    "website": "https://www.astro-namibia.com/remote-observatory/",
-    "color": "#61944c",
-    "coordinate_source": "https://kiripotib-soaring.com/en/prices-dates/getting-there/"
-  },
-  "Hakos": {
-    "name": "SkyGems – Hakos, Namibia",
-    "continent": "Africa",
-    "timezone": "Africa/Windhoek",
-    "latitude": -23.24,
-    "longitude": 16.36,
-    "website": "https://www.skygems-observatories.com/",
-    "color": "#8c9841",
-    "coordinate_source": "https://owlastro.com/remote/skygems-hakos"
-  }
+    "Starfront":  {
+                      "name":  "Starfront – Texas",
+                      "timezone":  "America/Chicago",
+                      "latitude":  31.5475,
+                      "longitude":  -99.3817,
+                      "website":  "https://starfront.space/pages/the-site",
+                      "color":  "#168675",
+                      "continent":  "North America"
+                  },
+    "AstroARO":  {
+                     "name":  "Astro ARO – Portugal",
+                     "timezone":  "Europe/Lisbon",
+                     "latitude":  38.48,
+                     "longitude":  -7.91,
+                     "website":  "https://astroaro.fr/",
+                     "color":  "#7656bc",
+                     "continent":  "Europe"
+                 },
+    "Roboscopes":  {
+                       "name":  "Roboscopes – Spain",
+                       "timezone":  "Europe/Madrid",
+                       "latitude":  38.2197,
+                       "longitude":  -6.6318,
+                       "website":  "https://www.roboscopes.com/",
+                       "color":  "#d87937",
+                       "continent":  "Europe"
+                   },
+    "PixelSkies":  {
+                       "name":  "PixelSkies – Spain",
+                       "timezone":  "Europe/Madrid",
+                       "latitude":  37.72,
+                       "longitude":  -2.64,
+                       "website":  "https://www.pixelskiesastro.com/",
+                       "color":  "#b74165",
+                       "continent":  "Europe"
+                   },
+    "KKRO":  {
+                 "name":  "KKRO – South Africa",
+                 "timezone":  "Africa/Johannesburg",
+                 "latitude":  -32.74,
+                 "longitude":  19.56,
+                 "website":  "https://kaggakamma.co.za/astropark/",
+                 "color":  "#397bbd",
+                 "continent":  "Africa"
+             },
+    "DarkSkyNM":  {
+                      "name":  "Dark Sky New Mexico – USA",
+                      "continent":  "North America",
+                      "timezone":  "America/Denver",
+                      "latitude":  31.95,
+                      "longitude":  -108.81,
+                      "website":  "https://darkskynewmexico.com/",
+                      "color":  "#a05a2c",
+                      "coordinate_source":  "https://owlastro.com/remote/dark-sky-new-mexico"
+                  },
+    "SierraRemote":  {
+                         "name":  "Sierra Remote – California",
+                         "continent":  "North America",
+                         "timezone":  "America/Los_Angeles",
+                         "latitude":  37.07,
+                         "longitude":  -119.41,
+                         "website":  "https://www.sierra-remote.com/",
+                         "color":  "#665a44",
+                         "coordinate_source":  "https://owlastro.com/remote/sierra-remote-observatories"
+                     },
+    "UtahDesert":  {
+                       "name":  "Utah Desert Remote – USA",
+                       "continent":  "North America",
+                       "timezone":  "America/Denver",
+                       "latitude":  37.76,
+                       "longitude":  -113.68,
+                       "website":  "https://utahdesertremote.com/",
+                       "color":  "#c49438",
+                       "coordinate_source":  "https://owlastro.com/remote/utah-desert-remote-observatories"
+                   },
+    "SidingSpring":  {
+                         "name":  "iTelescope – Siding Spring",
+                         "continent":  "Oceania",
+                         "timezone":  "Australia/Sydney",
+                         "latitude":  -31.27,
+                         "longitude":  149.07,
+                         "website":  "https://www.hosting.itelescope.net/",
+                         "color":  "#388fba",
+                         "coordinate_source":  "https://owlastro.com/remote/itelescope"
+                     },
+    "HeavensMirror":  {
+                          "name":  "Heaven’s Mirror – Australia",
+                          "continent":  "Oceania",
+                          "timezone":  "Australia/Sydney",
+                          "latitude":  -34.864167,
+                          "longitude":  148.976389,
+                          "website":  "https://www.martinpughastrophotography.space/",
+                          "color":  "#4657a4",
+                          "coordinate_source":  "https://help.telescope.live/hc/en-us/articles/360002914138-Heaven-s-Mirror-Observatory-Australia-AUS"
+                      },
+    "NebulaNest":  {
+                       "name":  "Nebula Nest – Australia",
+                       "continent":  "Oceania",
+                       "timezone":  "Australia/Melbourne",
+                       "latitude":  -36.3,
+                       "longitude":  142.05,
+                       "website":  "https://nebulanest.com.au/",
+                       "color":  "#297a9f",
+                       "coordinate_source":  "https://owlastro.com/remote/nebula-nest"
+                   },
+    "DeepSkyChile":  {
+                         "name":  "Deep Sky Chile – Chile",
+                         "continent":  "South America",
+                         "timezone":  "America/Santiago",
+                         "latitude":  -30.53,
+                         "longitude":  -70.85,
+                         "website":  "https://www.deepskychile.com/",
+                         "color":  "#a34f91",
+                         "coordinate_source":  "https://owlastro.com/remote/deep-sky-chile"
+                     },
+    "ElSauce":  {
+                    "name":  "Obstech – El Sauce, Chile",
+                    "continent":  "South America",
+                    "timezone":  "America/Santiago",
+                    "latitude":  -30.470556,
+                    "longitude":  -70.765278,
+                    "website":  "https://obstech.cl/",
+                    "color":  "#a84849",
+                    "coordinate_source":  "https://obstech.cl/"
+                },
+    "Kiripotib":  {
+                      "name":  "Kiripotib – Namibia",
+                      "continent":  "Africa",
+                      "timezone":  "Africa/Windhoek",
+                      "latitude":  -23.328611,
+                      "longitude":  17.953611,
+                      "website":  "https://www.astro-namibia.com/remote-observatory/",
+                      "color":  "#61944c",
+                      "coordinate_source":  "https://kiripotib-soaring.com/en/prices-dates/getting-there/"
+                  },
+    "Hakos":  {
+                  "name":  "SkyGems – Hakos, Namibia",
+                  "continent":  "Africa",
+                  "timezone":  "Africa/Windhoek",
+                  "latitude":  -23.24,
+                  "longitude":  16.36,
+                  "website":  "https://www.skygems-observatories.com/",
+                  "color":  "#8c9841",
+                  "coordinate_source":  "https://owlastro.com/remote/skygems-hakos"
+              },
+    "CentennialFlats":  {
+                            "name":  "Centennial Flats – California",
+                            "continent":  "North America",
+                            "timezone":  "America/Los_Angeles",
+                            "latitude":  36.312558,
+                            "longitude":  -117.663815,
+                            "website":  "",
+                            "color":  "#527f83"
+                        }
 }
