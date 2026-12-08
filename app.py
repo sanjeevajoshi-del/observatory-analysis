@@ -4,7 +4,7 @@ import json,calendar,datetime,inspect
 from zoneinfo import available_timezones
 import altair as alt
 from analysis import ROOT,DEFAULT,SITES,OBSERVATORIES,run,save,scenarios,imaging_comparison,years_available
-st.set_page_config(page_title='Observatory Analysis V1.9.1 — Community Beta',layout='wide')
+st.set_page_config(page_title='Observatory Analysis V1.9.2 — Community Beta',layout='wide')
 st.markdown('''<style>html {font-size:17px} [data-testid="stSidebar"] {min-width:300px} [data-testid="stSidebar"] label p {font-size:1rem} [data-baseweb="tab"] p {font-size:1rem} [data-testid="stCaptionContainer"] {color:inherit} .block-container {padding-top:2rem} h1 {font-size:2rem !important}
 [data-testid="stTabs"] [role="tablist"] {background:#182b41; border-radius:8px; padding:6px; gap:5px; border-bottom:0;}
 [data-testid="stTabs"] [role="tab"] {color:#fff !important; border-radius:5px; padding:9px 12px; font-weight:600;}
@@ -16,7 +16,7 @@ st.markdown('''<style>html {font-size:17px} [data-testid="stSidebar"] {min-width
 [data-testid="stTabs"] [data-baseweb="tab-border"] {display:none;}
 </style>''',unsafe_allow_html=True)
 st.title('Remote Observatory Suitability Analysis')
-st.caption('Meridian Astro Systems · V1.9.1 Community Beta')
+st.caption('Meridian Astro Systems · V1.9.2 Community Beta')
 def reset_preferences():
  for key in list(st.session_state):
   del st.session_state[key]
@@ -129,12 +129,12 @@ def line_chart(data,axis,metric,title,tooltip,tick_step=None):
  if tick_step is None:
   tick_step=5 if max_y<=35 else 25 if max_y<=150 else 50 if max_y<=350 else 100 if max_y<=700 else 250
  yaxis=alt.Axis(grid=True,tickMinStep=1,values=list(range(0,max(tick_step, int(max_y//tick_step+1)*tick_step)+1,tick_step)),format=',.0f')
- ch=alt.Chart(data,title=f'{title} — {len(domain)} observatories').mark_line(point=True,strokeWidth=1.8).encode(x=axis,y=alt.Y(metric+':Q',title=LABELS.get(metric,metric),scale=alt.Scale(zero=True),axis=yaxis),color=alt.Color('site:N',title='Observatory',scale=alt.Scale(domain=domain,range=colors),legend=legend),strokeDash=alt.StrokeDash('site:N',scale=alt.Scale(domain=domain,range=[patterns[list(OBSERVATORIES).index(next(s for s in order if name(s)==n))%len(patterns)] for n in domain]),legend=None),opacity=alt.condition(selection,alt.value(1),alt.value(.12)),tooltip=tooltip).add_params(selection).properties(height=480,autosize=alt.AutoSizeParams(type='fit-x',contains='padding')).configure_axis(labelFontSize=14,titleFontSize=15).configure_legend(labelFontSize=13,titleFontSize=14).configure_title(fontSize=18)
+ ch=alt.Chart(data,title=f'{title} — {len(domain)} observatories').mark_line(point=True,strokeWidth=1.8).encode(x=axis,y=alt.Y(metric+':Q',title=LABELS.get(metric,metric),scale=alt.Scale(zero=True),axis=yaxis),color=alt.Color('site:N',title='Observatory',scale=alt.Scale(domain=domain,range=colors),legend=legend),strokeDash=alt.StrokeDash('site:N',scale=alt.Scale(domain=domain,range=[patterns[list(OBSERVATORIES).index(next(s for s in order if name(s)==n))%len(patterns)] for n in domain]),legend=None),opacity=alt.condition(selection,alt.value(1),alt.value(.12)),tooltip=tooltip).add_params(selection).properties(height=480,autosize=alt.AutoSizeParams(type='fit-x',contains='content')).configure_axis(labelFontSize=14,titleFontSize=15).configure_legend(labelFontSize=13,titleFontSize=14).configure_title(fontSize=18)
  # Explicit total container height reserves room for the bottom legend.
  legend_cols=3 if len(domain)>6 else 2
  total_height=480+100+((len(domain)+legend_cols-1)//legend_cols)*30
  if 'height' in inspect.signature(st.altair_chart).parameters:
-  st.altair_chart(ch,use_container_width=True,height=total_height)
+  st.altair_chart(ch,use_container_width=True,height="content")
  else:
   st.altair_chart(ch,use_container_width=True)
 

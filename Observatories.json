@@ -152,5 +152,14 @@
                             "longitude":  -117.663815,
                             "website":  "",
                             "color":  "#527f83"
-                        }
+                        },
+    "ASGOregon":  {
+                      "name":  "ASG Astronomy – Oregon",
+                      "continent":  "North America",
+                      "timezone":  "America/Los_Angeles",
+                      "latitude":  45.6532,
+                      "longitude":  -118.8264,
+                      "website":  "https://www.asgastronomy.com/",
+                      "color":  "#8B6FB0"
+                  }
 }
